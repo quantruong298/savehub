@@ -1,4 +1,38 @@
 <div>
+    @if ($tags->isEmpty())
+    <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+        <!-- Icon -->
+        <div class="mb-6">
+            <div class="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <!-- Tag SVG icon (Heroicons outline) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M2 11l9.586 9.586a2 2 0 002.828 0l6.172-6.172a2 2 0 000-2.828L11 2H5a3 3 0 00-3 3v6z" />
+                </svg>             
+            </div>
+        </div>
+    
+        <!-- Message -->
+        <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+            No tags yet
+        </h2>
+    
+        <!-- Description -->
+        <p class="text-gray-600 mb-8 max-w-sm">
+            Tags help you organize and filter your bookmarks. Create your first tag to get started.
+        </p>
+    
+        <!-- Button -->
+        <button wire:click="sendRequestToCreateTag()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition-colors duration-200 shadow-lg hover:shadow-xl flex items-center">
+            <!-- Plus Icon SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Add your first tag
+        </button>
+    </div>
+    @else
     {{-- Search and Controls --}}
     <div class="mb-6 space-y-4">
         <!-- Search Bar -->
@@ -108,7 +142,7 @@
                 Previous
             </button>
             @endif
-
+    
             {{-- Page Numbers --}}
             @for ($page = 1; $page <= $tags->lastPage(); $page++)
                 @if ($page == $tags->currentPage())
@@ -123,7 +157,7 @@
                 </button>
                 @endif
                 @endfor
-
+    
                 {{-- Next --}}
                 @if ($tags->hasMorePages())
                 <button wire:click="nextPage" rel="next"
@@ -143,4 +177,5 @@
                 @endif
         </nav>
     </div>
+    @endif
 </div>
