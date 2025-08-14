@@ -7,8 +7,7 @@
             {{-- <livewire:folders.manage.create/> --}}
             
             {{-- Read Folder Components --}}
-            {{-- <livewire:folders.manage.read/> --}}
-            <h1>Tags</h1>
+            <livewire:tags.manage.read/>
         
             {{-- Update Folder Components --}}
             {{-- <livewire:folders.manage.update/> --}}
